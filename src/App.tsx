@@ -13,7 +13,12 @@ import {
   ShieldCheck,
   Activity,
   Menu,
-  X
+  X,
+  CheckCircle,
+  Ruler,
+  FlaskConical,
+  TestTube,
+  HeartPulse
 } from 'lucide-react';
 
 export default function App() {
@@ -37,9 +42,31 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8fbfb] font-sans text-slate-700 selection:bg-[#8ce1cd]/50 selection:text-slate-900 overflow-x-hidden">
+    <div className="min-h-screen font-sans text-slate-700 selection:bg-[#8ce1cd]/50 selection:text-slate-900 overflow-x-hidden relative">
+      {/* Base Background Color */}
+      <div className="fixed inset-0 -z-20 bg-[#e8f5f3]"></div>
+      
+      {/* Subtle background pattern */}
+      <div className="fixed inset-0 -z-10 opacity-[0.4]" style={{
+        backgroundImage: `radial-gradient(#8ce1cd 2px, transparent 2px), radial-gradient(#b580c7 2px, transparent 2px)`,
+        backgroundSize: '80px 80px',
+        backgroundPosition: '0 0, 40px 40px'
+      }}></div>
+      
+      {/* Large faint decorative blobs with animation */}
+      <motion.div 
+        animate={{ x: [0, 30, 0], y: [0, -30, 0] }}
+        transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
+        className="fixed top-20 -left-20 w-96 h-96 bg-[#8ce1cd]/10 rounded-full blur-3xl -z-10"
+      ></motion.div>
+      <motion.div 
+        animate={{ x: [0, -30, 0], y: [0, 30, 0] }}
+        transition={{ duration: 30, repeat: Infinity, ease: "easeInOut" }}
+        className="fixed bottom-20 -right-20 w-96 h-96 bg-[#b580c7]/10 rounded-full blur-3xl -z-10"
+      ></motion.div>
+      
       {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-[#8ce1cd]/30 shadow-sm">
+      <nav className="sticky top-0 z-50 bg-[#fcfcf9]/80 backdrop-blur-lg border-b border-[#8ce1cd]/20 shadow-sm">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
             <div className="flex items-center gap-3 cursor-pointer" onClick={() => scrollToSection('home')}>
@@ -60,7 +87,7 @@ export default function App() {
               <button onClick={() => scrollToSection('dojazd')} className="text-slate-600 hover:text-[#b580c7] font-bold transition-colors">Kontakt</button>
             </div>
             <div className="hidden md:flex">
-              <a href="tel:507405139" className="bg-white border-2 border-[#8ce1cd] hover:bg-[#8ce1cd] hover:text-slate-900 text-slate-700 px-6 py-2 rounded-full font-bold shadow-sm transition-all flex items-center gap-2">
+              <a href="tel:507405139" className="bg-white border-2 border-[#8ce1cd] hover:bg-[#8ce1cd] hover:text-white text-slate-700 px-6 py-2 rounded-full font-bold shadow-sm transition-all flex items-center gap-2">
                 <Phone size={18} className="text-[#6abdae]" />
                 <span>507 405 139</span>
               </a>
@@ -107,42 +134,35 @@ export default function App() {
       </nav>
 
       {/* Hero Section */}
-      <section id="home" className="relative pt-12 md:pt-24 pb-24 overflow-hidden">
-        {/* Soft colorful background */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#eefaf7]/50 to-transparent -z-20" />
-
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative text-center">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="max-w-4xl mx-auto"
-          >
-            <div className="inline-flex items-center gap-2 bg-white text-slate-800 font-bold px-4 py-2 md:px-6 md:py-3 rounded-full mb-3 md:mb-6 shadow-sm border border-[#8ce1cd]/50 text-xs sm:text-sm md:text-base">
-              <AlertCircle className="w-4 h-4 md:w-5 md:h-5 text-[#b580c7] shrink-0" />
-              <span>Pracujemy 7 dni w tygodniu, również w święta i weekendy!</span>
+      <header className="relative pt-12 pb-16 sm:py-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="space-y-5">
+            <div className="inline-flex items-center gap-2 bg-teal-100 text-teal-900 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-teal-200">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-600 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-600"></span>
+              </span>
+              Pracujemy 7 dni w tygodniu, również w święta i weekendy!
             </div>
-            
-            <h2 className="text-4xl md:text-6xl font-heading font-black text-slate-800 leading-tight mb-4 md:mb-10">
-              Przyjazna opieka medyczna dla <span className="text-[#6abdae]">Twojego dziecka</span>
-            </h2>
-            <p className="text-base sm:text-lg md:text-2xl text-slate-700 font-medium mb-6 md:mb-10 leading-relaxed max-w-3xl mx-auto">
+            <h1 className="font-heading text-4xl sm:text-6xl font-extrabold text-slate-800 tracking-tight leading-tight">
+              Przyjazna opieka medyczna dla <span className="text-teal-600">Twojego dziecka</span>
+            </h1>
+            <p className="text-base sm:text-3xl text-slate-600 leading-relaxed max-w-xl sm:max-w-4xl mx-auto">
               Szybka, bezstresowa i fachowa pomoc pediatryczna oraz endokrynologiczna w Lublinie (Kalinówka). Jesteśmy dostępni zawsze wtedy, gdy nas potrzebujesz.
             </p>
-            
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
-              <a href="tel:507405139" className="bg-[#8ce1cd] hover:bg-[#6abdae] text-slate-900 px-5 py-3 md:px-8 md:py-4 rounded-full font-bold shadow-lg shadow-[#8ce1cd]/40 transition-all flex items-center justify-center gap-2 text-sm md:text-lg">
-                <Phone className="w-4 h-4 md:w-5 md:h-5" />
-                Zadzwoń do nas
+            <div className="flex flex-wrap justify-center gap-3 pt-2">
+              <a href="#kontakt" className="bg-teal-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-teal-700 transition-all shadow-md flex items-center gap-2">
+                <Phone size={18} />
+                Umów wizytę
               </a>
-              <button onClick={() => scrollToSection('dojazd')} className="bg-white hover:bg-slate-50 text-slate-700 border-2 border-[#e2e8f0] px-5 py-3 md:px-8 md:py-4 rounded-full font-bold shadow-sm transition-all flex items-center justify-center gap-2 text-sm md:text-lg">
-                <MapPin className="w-4 h-4 md:w-5 md:h-5 text-[#b580c7]" />
+              <a href="#dojazd" className="bg-white text-slate-800 px-6 py-3 rounded-full font-semibold border border-slate-200 hover:border-slate-300 transition-all shadow-sm flex items-center gap-2">
+                <MapPin size={18} className="text-teal-600" />
                 Sprawdź dojazd
-              </button>
+              </a>
             </div>
-          </motion.div>
+          </div>
         </div>
-      </section>
+      </header>
 
       {/* Specialists Section */}
       <section id="specjalisci" className="py-20 relative">
@@ -230,35 +250,41 @@ export default function App() {
       </section>
 
       {/* Pricing Section */}
-      <section id="cennik" className="py-20 relative">
-        <div className="absolute inset-0 bg-white/60 -z-10" />
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="cennik" className="py-20 relative overflow-hidden">
+        {/* Decorative blobs */}
+        <div className="absolute top-0 left-0 w-64 h-64 bg-[#8ce1cd]/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div className="absolute bottom-0 right-0 w-64 h-64 bg-[#b580c7]/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+        
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-12">
-            <h3 className="text-3xl md:text-4xl font-heading font-extrabold text-slate-800 mb-4">Cennik</h3>
-            <div className="w-20 h-2 bg-[#8ce1cd] mx-auto rounded-full"></div>
+            <h3 className="text-3xl md:text-4xl font-heading font-extrabold text-slate-800 mb-4">Cennik usług</h3>
+            <p className="text-slate-600">Przejrzyste zasady i profesjonalna opieka</p>
           </div>
 
-          <div className="bg-white rounded-[2.5rem] p-6 md:p-10 shadow-sm border border-[#8ce1cd]/30 relative overflow-hidden">
-            <div className="space-y-3 relative z-10">
-              {[
-                { name: "Konsultacja pediatryczna", price: "200-250 zł" },
-                { name: "Kontrola", price: "100 zł" },
-                { name: "Bilans", price: "300 zł" },
-                { name: "Patronaż noworodka", price: "300 zł" },
-                { name: "Test combo", price: "20 zł" },
-                { name: "Strep test", price: "30 zł" },
-                { name: "Konsultacja endokrynologiczna (dzieci)", price: "250-300 zł" },
-                { name: "Konsultacja diabetologiczna (dorośli)", price: "250-300 zł" },
-              ].map((item, idx) => (
-                <div key={idx} className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-4 border-b border-slate-100 last:border-0 hover:bg-slate-50/80 px-4 rounded-2xl transition-all hover:scale-[1.01] hover:shadow-sm cursor-default group gap-2 sm:gap-4">
-                  <div className="flex items-start sm:items-center gap-3">
-                    <div className="w-2 h-2 rounded-full bg-[#8ce1cd] mt-2.5 sm:mt-0 group-hover:scale-150 transition-transform shrink-0"></div>
-                    <span className="text-slate-700 font-semibold text-base sm:text-lg leading-tight">{item.name}</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {[
+              { name: "Konsultacja pediatryczna", price: "200-250 zł", icon: Stethoscope },
+              { name: "Kontrola", price: "100 zł", icon: CheckCircle },
+              { name: "Bilans", price: "300 zł", icon: Ruler },
+              { name: "Patronaż noworodka", price: "300 zł", icon: Baby },
+              { name: "Test combo", price: "20 zł", icon: FlaskConical },
+              { name: "Strep test", price: "30 zł", icon: TestTube },
+              { name: "Konsultacja endokrynologiczna", price: "250-300 zł", icon: HeartPulse },
+              { name: "Konsultacja diabetologiczna", price: "250-300 zł", icon: Activity },
+            ].map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div key={idx} className="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-4 hover:shadow-md transition-shadow group">
+                  <div className="w-12 h-12 rounded-2xl bg-[#8ce1cd]/10 flex items-center justify-center text-[#113f36] group-hover:bg-[#8ce1cd]/20 transition-colors shrink-0">
+                    <Icon size={24} />
                   </div>
-                  <span className="text-slate-800 font-extrabold text-base sm:text-lg whitespace-nowrap sm:ml-4 bg-[#eefaf7] group-hover:bg-[#8ce1cd]/20 px-4 py-1.5 rounded-xl transition-colors self-start sm:self-auto">{item.price}</span>
+                  <div className="flex-grow">
+                    <p className="text-slate-800 font-bold text-sm leading-tight">{item.name}</p>
+                    <p className="text-[#113f36] font-extrabold text-lg">{item.price}</p>
+                  </div>
                 </div>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
