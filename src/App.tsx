@@ -107,9 +107,9 @@ export default function App() {
       </nav>
 
       {/* Hero Section */}
-      <section id="home" className="relative pt-4 md:pt-16 pb-24 overflow-hidden">
+      <section id="home" className="relative pt-12 md:pt-24 pb-24 overflow-hidden">
         {/* Soft colorful background */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#eefaf7] to-white -z-20" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#eefaf7]/50 to-transparent -z-20" />
 
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative text-center">
           <motion.div 
@@ -118,12 +118,12 @@ export default function App() {
             transition={{ duration: 0.6 }}
             className="max-w-4xl mx-auto"
           >
-            <div className="inline-flex items-center gap-2 bg-[#d1f4ec] text-slate-800 font-bold px-4 py-2 md:px-6 md:py-3 rounded-full mb-6 md:mb-8 shadow-sm border border-[#8ce1cd]/50 text-xs sm:text-sm md:text-base">
+            <div className="inline-flex items-center gap-2 bg-white text-slate-800 font-bold px-4 py-2 md:px-6 md:py-3 rounded-full mb-3 md:mb-6 shadow-sm border border-[#8ce1cd]/50 text-xs sm:text-sm md:text-base">
               <AlertCircle className="w-4 h-4 md:w-5 md:h-5 text-[#b580c7] shrink-0" />
               <span>Pracujemy 7 dni w tygodniu, również w święta i weekendy!</span>
             </div>
             
-            <h2 className="text-4xl md:text-6xl font-heading font-black text-slate-800 leading-tight mb-4 md:mb-6">
+            <h2 className="text-4xl md:text-6xl font-heading font-black text-slate-800 leading-tight mb-4 md:mb-10">
               Przyjazna opieka medyczna dla <span className="text-[#6abdae]">Twojego dziecka</span>
             </h2>
             <p className="text-base sm:text-lg md:text-2xl text-slate-700 font-medium mb-6 md:mb-10 leading-relaxed max-w-3xl mx-auto">
@@ -154,71 +154,77 @@ export default function App() {
 
           <div className="grid md:grid-cols-3 gap-8">
             {/* Konsultacja pediatryczna */}
-            <motion.div whileHover={{ y: -5 }} className="bg-white rounded-[2rem] p-8 shadow-sm border border-[#8ce1cd]/20 relative overflow-hidden flex flex-col">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#8ce1cd]/10 rounded-bl-full -z-10"></div>
-              <div className="w-16 h-16 rounded-2xl bg-[#8ce1cd]/20 flex items-center justify-center mb-6 transform -rotate-3">
-                <Baby size={32} className="text-[#6abdae]" />
-              </div>
-              <h4 className="text-2xl font-heading font-extrabold text-slate-800 mb-1">Konsultacja pediatryczna</h4>
-              <p className="text-slate-500 font-medium mb-6">Dla dzieci</p>
-              
-              <div className="mt-auto space-y-6 pt-4">
-                <div>
-                  <p className="text-slate-800 font-bold mb-2">lek. Jadwiga Kucyk</p>
-                  <a href="tel:507405139" className="inline-flex items-center justify-center gap-2 bg-[#f0f9f7] hover:bg-[#8ce1cd] hover:text-slate-900 text-slate-700 px-4 py-2 rounded-xl font-bold transition-colors text-sm w-full">
-                    <Phone size={16} />
-                    507 405 139
-                  </a>
+            <div className="bg-white rounded-[2rem] p-8 shadow-sm border border-[#8ce1cd]/20 relative overflow-hidden flex flex-col">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#8ce1cd]/10 rounded-bl-full"></div>
+              <div className="relative z-10 flex flex-col h-full">
+                <div className="w-16 h-16 rounded-2xl bg-[#8ce1cd]/20 flex items-center justify-center mb-6 transform -rotate-3">
+                  <Baby size={32} className="text-[#6abdae]" />
                 </div>
-                <div>
-                  <p className="text-slate-800 font-bold mb-2">lek. Paulina Frańczak-Chmura</p>
-                  <a href="tel:537003962" className="inline-flex items-center justify-center gap-2 bg-[#f0f9f7] hover:bg-[#8ce1cd] hover:text-slate-900 text-slate-700 px-4 py-2 rounded-xl font-bold transition-colors text-sm w-full">
-                    <Phone size={16} />
-                    537 003 962
-                  </a>
+                <h4 className="text-2xl font-heading font-extrabold text-slate-800 mb-1">Konsultacja pediatryczna</h4>
+                <p className="text-slate-500 font-medium mb-6">Dla dzieci</p>
+                
+                <div className="mt-auto space-y-6 pt-4">
+                  <div>
+                    <p className="text-slate-800 font-bold mb-2">lek. Jadwiga Kucyk</p>
+                    <a href="tel:507405139" className="inline-flex items-center justify-center gap-2 bg-[#f0f9f7] hover:bg-[#8ce1cd] hover:text-slate-900 text-slate-700 px-4 py-2 rounded-xl font-bold transition-colors text-sm w-full">
+                      <Phone size={16} />
+                      507 405 139
+                    </a>
+                  </div>
+                  <div>
+                    <p className="text-slate-800 font-bold mb-2">lek. Paulina Frańczak-Chmura</p>
+                    <a href="tel:537003962" className="inline-flex items-center justify-center gap-2 bg-[#f0f9f7] hover:bg-[#8ce1cd] hover:text-slate-900 text-slate-700 px-4 py-2 rounded-xl font-bold transition-colors text-sm w-full">
+                      <Phone size={16} />
+                      537 003 962
+                    </a>
+                  </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* Konsultacja endokrynologiczna */}
-            <motion.div whileHover={{ y: -5 }} className="bg-white rounded-[2rem] p-8 shadow-sm border border-[#b580c7]/20 relative overflow-hidden flex flex-col">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#b580c7]/10 rounded-bl-full -z-10"></div>
-              <div className="w-16 h-16 rounded-2xl bg-[#b580c7]/20 flex items-center justify-center mb-6 transform rotate-3">
-                <Heart size={32} className="text-[#b580c7]" />
-              </div>
-              <h4 className="text-2xl font-heading font-extrabold text-slate-800 mb-1">Konsultacja endokrynologiczna</h4>
-              <p className="text-slate-500 font-medium mb-6">Dla dzieci</p>
-              
-              <div className="mt-auto space-y-6 pt-4">
-                <div>
-                  <p className="text-slate-800 font-bold mb-2">lek. Estera Zagojska</p>
-                  <a href="tel:507650408" className="inline-flex items-center justify-center gap-2 bg-[#fcf5f9] hover:bg-[#b580c7] hover:text-white text-slate-700 px-4 py-2 rounded-xl font-bold transition-colors text-sm w-full">
-                    <Phone size={16} />
-                    507 650 408
-                  </a>
+            <div className="bg-white rounded-[2rem] p-8 shadow-sm border border-[#b580c7]/20 relative overflow-hidden flex flex-col">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#b580c7]/10 rounded-bl-full"></div>
+              <div className="relative z-10 flex flex-col h-full">
+                <div className="w-16 h-16 rounded-2xl bg-[#b580c7]/20 flex items-center justify-center mb-6 transform rotate-3">
+                  <Heart size={32} className="text-[#b580c7]" />
+                </div>
+                <h4 className="text-2xl font-heading font-extrabold text-slate-800 mb-1">Konsultacja endokrynologiczna</h4>
+                <p className="text-slate-500 font-medium mb-6">Dla dzieci</p>
+                
+                <div className="mt-auto space-y-6 pt-4">
+                  <div>
+                    <p className="text-slate-800 font-bold mb-2">lek. Estera Zagojska</p>
+                    <a href="tel:507650408" className="inline-flex items-center justify-center gap-2 bg-[#fcf5f9] hover:bg-[#b580c7] hover:text-white text-slate-700 px-4 py-2 rounded-xl font-bold transition-colors text-sm w-full">
+                      <Phone size={16} />
+                      507 650 408
+                    </a>
+                  </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* Konsultacja diabetologiczna */}
-            <motion.div whileHover={{ y: -5 }} className="bg-white rounded-[2rem] p-8 shadow-sm border border-[#8ce1cd]/20 relative overflow-hidden flex flex-col">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#8ce1cd]/10 rounded-bl-full -z-10"></div>
-              <div className="w-16 h-16 rounded-2xl bg-[#8ce1cd]/20 flex items-center justify-center mb-6 transform -rotate-3">
-                <Activity size={32} className="text-[#6abdae]" />
-              </div>
-              <h4 className="text-2xl font-heading font-extrabold text-slate-800 mb-1">Konsultacja diabetologiczna</h4>
-              <p className="text-slate-500 font-medium mb-6">Dla dorosłych</p>
-              
-              <div className="mt-auto space-y-6 pt-4">
-                <div>
-                  <p className="text-slate-800 font-bold mb-2">lek. Radosław Strokoń</p>
-                  <a href="tel:507650408" className="inline-flex items-center justify-center gap-2 bg-[#f0f9f7] hover:bg-[#8ce1cd] hover:text-slate-900 text-slate-700 px-4 py-2 rounded-xl font-bold transition-colors text-sm w-full">
-                    <Phone size={16} />
-                    507 650 408
-                  </a>
+            <div className="bg-white rounded-[2rem] p-8 shadow-sm border border-[#8ce1cd]/20 relative overflow-hidden flex flex-col">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#8ce1cd]/10 rounded-bl-full"></div>
+              <div className="relative z-10 flex flex-col h-full">
+                <div className="w-16 h-16 rounded-2xl bg-[#8ce1cd]/20 flex items-center justify-center mb-6 transform -rotate-3">
+                  <Activity size={32} className="text-[#6abdae]" />
+                </div>
+                <h4 className="text-2xl font-heading font-extrabold text-slate-800 mb-1">Konsultacja diabetologiczna</h4>
+                <p className="text-slate-500 font-medium mb-6">Dla dorosłych</p>
+                
+                <div className="mt-auto space-y-6 pt-4">
+                  <div>
+                    <p className="text-slate-800 font-bold mb-2">lek. Radosław Strokoń</p>
+                    <a href="tel:507650408" className="inline-flex items-center justify-center gap-2 bg-[#f0f9f7] hover:bg-[#8ce1cd] hover:text-slate-900 text-slate-700 px-4 py-2 rounded-xl font-bold transition-colors text-sm w-full">
+                      <Phone size={16} />
+                      507 650 408
+                    </a>
+                  </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
