@@ -5,3 +5,9 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-heading: "Nunito", ui-sans-serif, system-ui, sans-serif;
 }
+
+body {
+  background-color: #fcfcf9; /* Warm off-white */
+  background-image: radial-gradient(#8ce1cd 1px, transparent 1px);
+  background-size: 30px 30px;
+}
